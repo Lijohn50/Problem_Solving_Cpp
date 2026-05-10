@@ -12,60 +12,191 @@ class Solution {
 public:
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
 
-        vector<int>arr1;
-        vector<int>arr2;
-
-        ListNode* current = l1;
-        while(current != nullptr){
-
-            arr1.push_back(current->val);
-            current = current->next;
-        }
-        ListNode* current2 = l2;
-        while(current2 != nullptr){
-
-            arr2.push_back(current2->val);
-            current2 = current2->next;
-        }
-
-        int size = min(arr1.size(), arr2.size());
-        int i = 0;
         ListNode* head = new ListNode();
-        ListNode* answer = head;
-        int carry = 0;
-        while(i <= size - 1){
-
-            if(carry == 0){
-
-                if(arr1[i] + arr2[i] >= 10){
-
-                    carry = 1;
-                    answer->val = (arr1[i] + arr2[i]) - 10;
-                    answer->next = new ListNode();
-                    answer = answer->next;
-                }else{
-
-                    answer->val = (arr1[i] + arr2[i]);
-                    answer->next = new ListNode();
-                    answer = answer->next;
-                }   
-            }else{
-
-                if(arr1[i] + arr2[i] + 1 >= 10){
-
-                    answer->val = (arr1[i] + arr2[i] + 1) - 10;
-                    answer->next = new ListNode();
-                    answer = answer->next;
-                }else{
-
-                    answer->val = arr1[i] + arr2[i] + 1;
-                    answer->next = new ListNode();
-                    answer = answer->next;
-                    carry = 0;
-                }
-
-            }
-            i++;
-        }
+		ListNode* current = head;
+		
+		int carry = 0;
+		if(l1->next == nullptr && l2->next == nullptr){
+			
+			if(l1->val + l2->val >= 10){
+				
+				current->val = l1->val + l2->val - 10;
+				current->next = new ListNode();
+				current->next->val = 1;
+				current->next->next = nullptr;
+			}else{
+				
+				current->val = l1->val + l2->val;
+				current->next = nullptr;
+			}
+		}else{
+			
+			while(l1 != nullptr && l2 != nullptr){
+			
+				if(carry == 0){
+					
+					if(l1->val + l2->val >= 10){
+						
+						current-> val = l1->val + l2->val - 10;
+						l1 = l1->next;
+						l2 = l2->next;
+						carry = 1;
+						if(l1 != nullptr || l2 != nullptr){
+							
+							current->next = new ListNode();
+							current = current->next;
+						}else{
+							
+							current->next = new ListNode(carry);
+							current->next->next = nullptr;
+						}
+					}else{
+						
+						current-> val = l1->val + l2->val;
+						l1 = l1->next;
+						l2 = l2->next;
+						carry = 0;
+						if(l1 != nullptr || l2 != nullptr){
+							
+							current->next = new ListNode();
+							current = current->next;
+						}else{
+							
+							current->next = nullptr;
+						}
+					}
+				}else{
+					
+					if(l1->val + l2->val + 1 >= 10){
+						
+						current-> val = l1->val + l2->val + 1 - 10;
+						l1 = l1->next;
+						l2 = l2->next;
+						carry = 1;
+						if(l1 != nullptr || l2 != nullptr){
+							
+							current->next = new ListNode();
+							current = current->next;
+						}else{
+							
+							current->next = new ListNode(carry);
+							current->next->next = nullptr;
+						}
+					}else{
+						
+						current-> val = l1->val + l2->val + 1;
+						l1 = l1->next;
+						l2 = l2->next;
+						carry = 0;
+						if(l1 != nullptr || l2 != nullptr){
+							
+							current->next = new ListNode();
+							current = current->next;
+						}else{
+							
+							current->next = nullptr;
+						}
+					}
+				}
+			}
+			if(l1 != nullptr){
+				
+				while(l1 != nullptr){
+					
+					if(carry == 0){
+						
+						current->val = l1->val;
+						l1 = l1->next;
+						if(l1 != nullptr){
+							
+							current->next = new ListNode();
+							current = current->next;
+						}else{
+							
+							current->next = nullptr;
+						}
+					}else{
+						
+						if(l1->val + 1 >= 10){
+							
+							current->val = l1->val + 1 - 10;
+							l1 = l1->next;
+							if(l1 != nullptr){
+								
+								current->next = new ListNode();
+								current = current->next;
+								carry = 1;
+							}else{
+								
+								current->next = new ListNode(1);
+								current->next->next = nullptr;
+							}
+						}else{
+							
+							current->val = l1->val + 1;
+							l1 = l1->next;
+							if(l1 != nullptr){
+								
+								current->next = new ListNode();
+								current = current->next;
+								carry = 0;
+							}else{
+								
+								current->next = nullptr;
+							}
+						}
+					}
+				}
+			}else if(l2 != nullptr){
+				
+				while(l2 != nullptr){
+					
+					if(carry == 0){
+						
+						current->val = l2->val;
+						l2 = l2->next;
+						if(l2 != nullptr){
+							
+							current->next = new ListNode();
+							current = current->next;
+						}else{
+							
+							current->next = nullptr;
+						}
+					}else{
+						
+						if(l2->val + 1 >= 10){
+							
+							current->val = l2->val + 1 - 10;
+							l2 = l2->next;
+							if(l2 != nullptr){
+								
+								current->next = new ListNode();
+								current = current->next;
+								carry = 1;
+							}else{
+								
+								current->next = new ListNode(1);
+								current->next->next = nullptr;
+							}
+						}else{
+							
+							current->val = l2->val + 1;
+							l2 = l2->next;
+                            carry = 0;
+							if(l2 != nullptr){
+								
+								current->next = new ListNode();
+								current = current->next;
+							}else{
+								
+								current->next = nullptr;
+							}
+						}
+					}
+				}
+			}
+		}
+		return head;
     }
 };
